@@ -1,5 +1,5 @@
 DESERT STRIKE: RETURN TO THE GULF
-v1.0.0 standalone fan recreation by agammann
+v1.0.1 standalone fan recreation by agammann
 
 Extract this entire ZIP, then open Desert-Strike.html in a modern browser.
 On Windows you can also double-click Play.cmd.

@@ -2,7 +2,7 @@
 
 Requires **Node.js 24 or newer**. The v1 acceptance runtime is Node.js 24.19.0. No npm packages, emulator, ROM or external engine are required. Python 3.10 or newer and Git are needed only for packaging/consumer verification.
 
-Download the versioned source ZIP from the [v1.0.0 release](https://github.com/agammann/desert-strike/releases/tag/v1.0.0), compare SHA256SUMS, extract it and open a terminal in `desert-strike-1.0.0`.
+Download the versioned source ZIP from the [v1.0.1 release](https://github.com/agammann/desert-strike/releases/tag/v1.0.1), compare SHA256SUMS, extract it and open a terminal in `desert-strike-1.0.1`.
 
 ```sh
 node --test tests/campaigns.test.cjs tests/progress.test.cjs
@@ -37,7 +37,7 @@ Use a clean committed Git checkout; packaging from a source ZIP without Git meta
 ```sh
 git clone https://github.com/agammann/desert-strike.git
 cd desert-strike
-git checkout v1.0.0
+git checkout v1.0.1
 python scripts/package-release.py
 python scripts/check-consumer.py --out ../desert-strike-consumer
 ```

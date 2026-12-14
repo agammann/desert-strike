@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+The flight briefing now shows the first objective and updates the flight controls when you change modes. The briefing is easier to read on narrow screens.
+
 ## 1.0.0
 
 The five-campaign playable release adds portable progress export/import and clear local-save status. Invalid backups preserve current progress; unavailable or corrupt storage leaves existing bytes untouched and offers a session backup. Existing v0.6.1 checkpoints and Jake unlock migrate when no v1 record exists.

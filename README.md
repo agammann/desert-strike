@@ -2,17 +2,17 @@
 
 A standalone recreation by **agammann**, with a custom JavaScript engine, original DOS artwork and Mega Drive music. Play **35 objectives across all five campaigns in the supplied DOS CD edition**, including Supergun: intelligence captures, missile interceptions, rescues, the embassy bus escort, the nuclear bomber, and the capture of General Carranza.
 
-**[Play now on Sites](https://desert-strike.alx21.chatgpt.site/)** · **[GitHub Pages](https://agammann.github.io/desert-strike/)** · **[Download the offline game](https://github.com/agammann/desert-strike/releases/download/v1.0.0/desert-strike_1.0.0_offline.zip)** · **[Get the source](https://github.com/agammann/desert-strike/releases/download/v1.0.0/desert-strike_1.0.0_source.zip)**
+**[Play now on Sites](https://desert-strike.alx21.chatgpt.site/)** · **[GitHub Pages](https://agammann.github.io/desert-strike/)** · **[Download the offline game](https://github.com/agammann/desert-strike/releases/download/v1.0.1/desert-strike_1.0.1_offline.zip)** · **[Get the source](https://github.com/agammann/desert-strike/releases/download/v1.0.1/desert-strike_1.0.1_source.zip)**
 
 No ROM, emulator, account, installation, or runtime download is needed. The offline release is one self-contained HTML game that opens in a modern browser.
 
-**v1.0.0:** the released game includes portable progress backup and restore, matching offline/source packages and checksums. **Fidelity status:** this is a playable five-campaign recreation, with objective positions, armor values, supply locations and building artwork taken from the supplied DOS data. It is **not a verified one-to-one port**: movement, enemy scripts, scoring and some map details still differ or remain unmeasured. See the [DOS comparison](docs/DOS-COMPARISON.md) and [fidelity ledger](docs/FIDELITY.md).
+**v1.0.1:** the flight briefing now shows your first objective and the controls for your selected flight mode. **Fidelity status:** this is a playable five-campaign recreation, with objective positions, armor values, supply locations and building artwork taken from the supplied DOS data. It is **not a verified one-to-one port**: movement, enemy scripts, scoring and some map details still differ or remain unmeasured. See the [DOS comparison](docs/DOS-COMPARISON.md) and [fidelity ledger](docs/FIDELITY.md).
 
 ![Desert Strike recreation: pixel-art helicopter approaching radar defenses, a landing zone, tactical map and aircraft instruments](docs/gameplay.png)
 
 ## Play offline
 
-1. Download **desert-strike_1.0.0_offline.zip** above. Optionally compare its SHA-256 with **SHA256SUMS** on the [release page](https://github.com/agammann/desert-strike/releases/tag/v1.0.0).
+1. Download **desert-strike_1.0.1_offline.zip** above. Optionally compare its SHA-256 with **SHA256SUMS** on the [release page](https://github.com/agammann/desert-strike/releases/tag/v1.0.1).
 2. Extract the ZIP. On Windows, right-click it and choose **Extract All**.
 3. Open **Desert-Strike.html** in Chrome or Edge. The v1 acceptance runs use Chrome 155 and Edge 154 on Windows; other modern browsers are best effort. Windows users can also double-click **Play.cmd**.
 4. Choose a campaign, copilot and control mode, then select **Launch operation**.
