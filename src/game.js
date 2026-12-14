@@ -72,6 +72,16 @@
     const now = audio.currentTime, f = { gun: 120, rocket: 90, explosion: 50, hit: 65, spark: 170, rescue: 650 }[kind] || 220;
     o.type = kind === 'rescue' ? 'sine' : 'square'; o.frequency.setValueAtTime(f, now); o.frequency.exponentialRampToValueAtTime(kind === 'rescue' ? 1000 : 25, now + .17); a.gain.setValueAtTime(kind === 'gun' ? .016 : .035, now); a.gain.exponentialRampToValueAtTime(.001, now + .18); o.start(); o.stop(now + .2);
   }
+  function showFlightBriefing() {
+    if (!ready) return;
+    const flight = $('controls').value === 'above'
+      ? 'Use WASD or the arrow keys to fly in compass directions.'
+      : 'Use W/S for forward and reverse, A/D to turn and Shift + A/D to strafe.';
+    const objective = document.createElement('strong');
+    objective.textContent = `First objective — ${g.tasks[0].hint}`;
+    $('overlay-copy').replaceChildren(objective, `${flight} M opens the map.`);
+  }
+  $('controls').onchange = showFlightBriefing;
   function setMode(next) {
     mode = next; keys = {}; held = {}; pulse = {}; firing = false;g.accumulator=0;last=performance.now();
     wantedMusic=next==='briefing'?'title':next==='won'?(g.level===missions.length-1?'ending':'clear'):next==='lost'?'failed':'';syncMusic();
@@ -90,7 +100,7 @@
       $('retry').textContent = 'Back to briefing';
       if (next === 'won') { best = Math.max(best, g.score);checkpoint=g.level<missions.length-1?{level:g.level+1,score:Math.floor(g.score/1000)*1000}:null;saveProgress(); }
     }
-    if (next === 'briefing') { $('overlay-kicker').textContent = 'FLIGHT BRIEFING'; $('overlay-title').innerHTML = 'Bring everyone<br>home.'; $('overlay-copy').textContent = 'Follow the mission briefing. Capture intelligence, protect rescues, manage supplies, and return to the frigate.'; $('launch').textContent = ready ? 'Launch operation' : 'Loading flight deck…'; }
+    if (next === 'briefing') { $('overlay-kicker').textContent = 'FLIGHT BRIEFING'; $('overlay-title').innerHTML = 'Bring everyone<br>home.'; showFlightBriefing(); $('launch').textContent = ready ? 'Launch operation' : 'Loading flight deck…'; }
     $('progress-controls').hidden = !['briefing','won','lost'].includes(next);
     if (next === 'playing') canvas.focus({ preventScroll: true });
   }
@@ -102,7 +112,7 @@
   $('retry').onclick = () => { if (mode === 'paused') start(g.level,g.startScore); else { g = createGame(Number($('mission').value)); setMode('briefing'); refreshHUD(); } };
   $('pause').onclick = pause; $('map-toggle').onclick = toggleMap; $('close-map').onclick = toggleMap;
   $('sound').onclick = () => { try { initAudio(); sound = !sound; $('sound').textContent = sound ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', String(sound));syncMusic(); } catch { $('sound').textContent = 'Sound unavailable'; } };
-  $('mission').onchange = () => { g = createGame(Number($('mission').value), $('difficulty').value);wantedMusic=`briefing${Math.min(g.level+1,4)}`;syncMusic();refreshHUD(); };
+  $('mission').onchange = () => { g = createGame(Number($('mission').value), $('difficulty').value);showFlightBriefing();wantedMusic=`briefing${Math.min(g.level+1,4)}`;syncMusic();refreshHUD(); };
   window.addEventListener('keydown', e => {
     if (e.target instanceof HTMLSelectElement&&!['m','escape'].includes(e.key.toLowerCase())) return;
     const key = e.key.toLowerCase();
@@ -294,6 +304,6 @@
     if(rotorGain)rotorGain.gain.setTargetAtTime(sound&&mode==='playing'&&!mapOpen?.009:0,audio.currentTime,.08);
     draw();hudTime+=dt;if(hudTime>.1){refreshHUD();hudTime=0;}requestAnimationFrame(frame);
   }
-  Promise.all([atlas.decode(),DesertArt.ready]).then(()=>{ready=true;groundLevel=-1;$('launch').disabled=false;$('launch').textContent='Launch operation';refreshHUD();}).catch(()=>{$('overlay-copy').textContent='The flight artwork could not load. Reload the page, or extract the complete download before opening index.html.';$('launch').textContent='Artwork unavailable';});
+  Promise.all([atlas.decode(),DesertArt.ready]).then(()=>{ready=true;showFlightBriefing();groundLevel=-1;$('launch').disabled=false;$('launch').textContent='Launch operation';refreshHUD();}).catch(()=>{$('overlay-copy').textContent='The flight artwork could not load. Reload the page, or extract the complete download before opening index.html.';$('launch').textContent='Artwork unavailable';});
   resize();setMode('briefing');refreshHUD();requestAnimationFrame(frame);
 })();
