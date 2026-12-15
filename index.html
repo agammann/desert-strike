@@ -28,6 +28,7 @@
               <circle cx="140" cy="30" r="13" fill="none" stroke="white"/>
               <circle id="mail" cx="30" cy="70" r="5" fill="#ffc15a"/>
             </svg>
+            <progress id="landing-progress" aria-label="Landing progress" max="1000" value="0"></progress>
             <p id="guidance" role="status"></p>
             <button data-step="a">West</button><button data-step="w">North</button>
             <button data-step="s">South</button><button data-step="d">East</button>
@@ -38,10 +39,17 @@
               const lesson = document.getElementById('lesson');
               const dot = document.getElementById('mail');
               const guidance = document.getElementById('guidance');
-              let x, y, landing, landed;
+              const progress = document.getElementById('landing-progress');
+              let x, y, landing, frame, landed;
+              function resetLanding() {
+                clearTimeout(landing);
+                cancelAnimationFrame(frame);
+                progress.value = 0;
+                progress.style.visibility = 'hidden';
+              }
               function move(dx, dy) {
                 if (landed) return;
-                clearTimeout(landing);
+                resetLanding();
                 x = Math.max(10, Math.min(170, x + dx));
                 y = Math.max(10, Math.min(90, y + dy));
                 dot.setAttribute('cx', x);
@@ -50,10 +58,19 @@
                   y > 30 ? 'North' : y < 30 ? 'South' : ''].join(' ');
                 if (x === 140 && y === 30) {
                   guidance.textContent = 'Hold still…';
+                  progress.style.visibility = 'visible';
+                  const started = performance.now();
+                  function updateProgress() {
+                    progress.value = performance.now() - started;
+                    frame = requestAnimationFrame(updateProgress);
+                  }
+                  updateProgress();
                   landing = setTimeout(() => {
+                    cancelAnimationFrame(frame);
+                    progress.value = progress.max;
                     landed = true;
                     guidance.textContent = 'Landed! Mail delivered.';
-                  }, 1000);
+                  }, progress.max);
                 }
               }
               document.getElementById('practice').onclick = () => {
@@ -61,7 +78,7 @@
                 move(0, 0);
                 lesson.showModal();
               };
-              lesson.onclose = () => clearTimeout(landing);
+              lesson.onclose = resetLanding;
               const steps = new Map([
                 ['a', [-10, 0]], ['w', [0, -10]], ['s', [0, 10]], ['d', [10, 0]],
                 ['arrowleft', [-10, 0]], ['arrowup', [0, -10]],

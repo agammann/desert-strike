@@ -44,3 +44,4 @@ h1 small{display:block;font-size:11px;letter-spacing:3px;font-weight:400;margin-
 #lesson { width: min(400px, 92vw); background: var(--panel); color: var(--ink); }
 #lesson::backdrop { background: #000b; }
 #lesson button { padding: 10px; margin-bottom: 8px; }
+#lesson progress { display: block; width: 100%; accent-color: var(--accent); }
