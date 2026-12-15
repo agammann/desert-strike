@@ -40,3 +40,7 @@ h1 small{display:block;font-size:11px;letter-spacing:3px;font-weight:400;margin-
   .briefing label { margin: 7px 0; }
   .briefing label select { margin-top: 4px; }
 }
+.briefing:has(#setup[hidden]) #practice { display: none; }
+#lesson { width: min(400px, 92vw); background: var(--panel); color: var(--ink); }
+#lesson::backdrop { background: #000b; }
+#lesson button { padding: 10px; margin-bottom: 8px; }

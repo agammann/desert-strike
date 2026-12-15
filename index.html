@@ -18,6 +18,68 @@
       <div id="radio" role="status" aria-live="polite"></div>
       <div id="overlay" class="overlay">
         <div class="briefing">
+          <button id="practice">Practice a civilian landing</button>
+          <dialog id="lesson" aria-labelledby="lesson-title">
+            <h2 id="lesson-title">Island mail run</h2>
+            <p>From Above · Move the dot with WASD, arrow keys or the buttons.
+              Stop inside the ring for one second to land.</p>
+            <svg viewBox="0 0 180 100" width="280" style="max-width:100%;background:#163941" aria-hidden="true">
+              <circle cx="140" cy="30" r="26" fill="#59774b"/>
+              <circle cx="140" cy="30" r="13" fill="none" stroke="white"/>
+              <circle id="mail" cx="30" cy="70" r="5" fill="#ffc15a"/>
+            </svg>
+            <p id="guidance" role="status"></p>
+            <button data-step="a">West</button><button data-step="w">North</button>
+            <button data-step="s">South</button><button data-step="d">East</button>
+            <form method="dialog"><button>Back to briefing</button></form>
+          </dialog>
+          <script>
+            (() => {
+              const lesson = document.getElementById('lesson');
+              const dot = document.getElementById('mail');
+              const guidance = document.getElementById('guidance');
+              let x, y, landing, landed;
+              function move(dx, dy) {
+                if (landed) return;
+                clearTimeout(landing);
+                x = Math.max(10, Math.min(170, x + dx));
+                y = Math.max(10, Math.min(90, y + dy));
+                dot.setAttribute('cx', x);
+                dot.setAttribute('cy', y);
+                guidance.textContent = [x < 140 ? 'East' : x > 140 ? 'West' : '',
+                  y > 30 ? 'North' : y < 30 ? 'South' : ''].join(' ');
+                if (x === 140 && y === 30) {
+                  guidance.textContent = 'Hold still…';
+                  landing = setTimeout(() => {
+                    landed = true;
+                    guidance.textContent = 'Landed! Mail delivered.';
+                  }, 1000);
+                }
+              }
+              document.getElementById('practice').onclick = () => {
+                x = 30; y = 70; landed = false;
+                move(0, 0);
+                lesson.showModal();
+              };
+              lesson.onclose = () => clearTimeout(landing);
+              const steps = new Map([
+                ['a', [-10, 0]], ['w', [0, -10]], ['s', [0, 10]], ['d', [10, 0]],
+                ['arrowleft', [-10, 0]], ['arrowup', [0, -10]],
+                ['arrowdown', [0, 10]], ['arrowright', [10, 0]]
+              ]);
+              lesson.onkeydown = event => {
+                event.stopPropagation();
+                const step = steps.get(event.key.toLowerCase());
+                if (step) {
+                  event.preventDefault();
+                  move(...step);
+                }
+              };
+              for (const button of lesson.querySelectorAll('[data-step]')) {
+                button.onclick = () => move(...steps.get(button.dataset.step));
+              }
+            })();
+          </script>
           <p class="operation" id="overlay-kicker">FLIGHT BRIEFING</p>
           <h2 id="overlay-title">Bring everyone<br>home.</h2>
           <p id="overlay-copy">Follow the briefing through 35 missions: capture intelligence, protect rescues, manage supplies, and return to the frigate.</p>
