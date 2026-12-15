@@ -25,7 +25,7 @@
               Stop inside the ring for one second to land.</p>
             <svg viewBox="0 0 180 100" width="280" style="max-width:100%;background:#163941" aria-hidden="true">
               <circle cx="140" cy="30" r="26" fill="#59774b"/>
-              <circle cx="140" cy="30" r="13" fill="none" stroke="white"/>
+              <circle id="landing-ring" cx="140" cy="30" r="13" fill="none" stroke="white"/>
               <circle id="mail" cx="30" cy="70" r="5" fill="#ffc15a"/>
             </svg>
             <progress id="landing-progress" aria-label="Landing progress" max="1000" value="0"></progress>
@@ -38,6 +38,7 @@
             (() => {
               const lesson = document.getElementById('lesson');
               const dot = document.getElementById('mail');
+              const ring = document.getElementById('landing-ring');
               const guidance = document.getElementById('guidance');
               const progress = document.getElementById('landing-progress');
               let x, y, landing, frame, landed;
@@ -56,7 +57,7 @@
                 dot.setAttribute('cy', y);
                 guidance.textContent = [x < 140 ? 'East' : x > 140 ? 'West' : '',
                   y > 30 ? 'North' : y < 30 ? 'South' : ''].join(' ');
-                if (x === 140 && y === 30) {
+                if (Math.hypot(x - ring.cx.baseVal.value, y - ring.cy.baseVal.value) <= ring.r.baseVal.value) {
                   guidance.textContent = 'Hold still…';
                   progress.style.visibility = 'visible';
                   const started = performance.now();
