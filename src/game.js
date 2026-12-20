@@ -7,6 +7,7 @@
   const assets = window.GULF_ASSETS || {};
   atlas.src = assets.sprites || 'assets/sprites.png';
   let pulse = {};
+  let mapCategory = null;
   let g = createGame(), mode = 'briefing', ready = false, mapOpen = false, keys = {}, held = {}, mouse = null, firing = false;
   let w = 1000, h = 700, zoom = .8, camera = { x: 0, y: 0 }, last = performance.now(), sound = false, audio, rotor, rotorGain, hudTime = 0;
   const progressLoaded = DesertProgress.load({ getItem: key => localStorage.getItem(key) });
@@ -104,7 +105,7 @@
     $('progress-controls').hidden = !['briefing','won','lost'].includes(next);
     if (next === 'playing') canvas.focus({ preventScroll: true });
   }
-  function start(level = Number($('mission').value),score=0) { g = createGame(level, $('difficulty').value, $('controls').value,{copilotId:$('copilot').value,jakeUnlocked,score}); $('mission').value = String(level); mapOpen = false; $('big-map').hidden = true; mouse = null; setMode('playing'); refreshHUD(); }
+  function start(level = Number($('mission').value),score=0) { g = createGame(level, $('difficulty').value, $('controls').value,{copilotId:$('copilot').value,jakeUnlocked,score}); $('mission').value = String(level); mapCategory = null; mapOpen = false; $('big-map').hidden = true; mouse = null; setMode('playing'); refreshHUD(); }
   function pause() { if (mode === 'playing') setMode('paused'); else if (mode === 'paused') setMode('playing'); }
   function toggleMap() { if (!['playing', 'paused'].includes(mode)) return; mapOpen = !mapOpen; $('big-map').hidden = !mapOpen;keys={};held={};pulse={};firing=false;if (mapOpen) { setupMap();drawMap(large);$('map-category').focus(); }else canvas.focus({preventScroll:true}); }
   $('launch').onclick = () => { if (!ready) return; if (sound) initAudio(); if (mode === 'paused') setMode('playing'); else if (mode === 'won' && g.level < missions.length-1) start(g.level + 1,Math.floor(g.score/1000)*1000); else if (mode === 'won') setMode('briefing'); else if (mode === 'lost') start(g.level,g.startScore); else start(); };
@@ -257,7 +258,7 @@
   function setupMap(){
     const entries=[['all','All known locations'],...g.tasks.flatMap((t,i)=>g.level===3&&i>g.stage?[]:[[`mission:${i}`,`${i+1}. ${t.title}${t.done?' — complete':''}`]]),['personnel','Personnel / MIAs'],['fuel','Fuel'],['ammo','Ammunition'],['repair','Armor repairs'],['landing','Landing zones'],['defenses','Enemy weapons']];
     $('map-category').replaceChildren(...entries.map(([value,label])=>{const o=document.createElement('option');o.value=value;o.textContent=label;return o;}));
-    $('map-category').value=`mission:${Math.min(g.stage,g.tasks.length-1)}`;mapIntel();
+    $('map-category').value=entries.some(([value])=>value===mapCategory)?mapCategory:`mission:${Math.min(g.stage,g.tasks.length-1)}`;mapIntel();
   }
   function mapIntel(){
     const category=$('map-category').value,objects=DesertCampaigns.mapObjects(g,category);
@@ -266,7 +267,7 @@
     $('map-intel').textContent=task?`${task.done?'COMPLETE':'PENDING'} · ${task.hint}`:types.length?types.map(t=>{const w=DesertReference.weapons[t];return `${t.toUpperCase()}: armor ${w.armor}, hit ${w.damage}`;}).join(' · '):`${objects.length} known locations. Concealed supplies appear after their cover is destroyed.`;
     $('map-intel').className=task?.done?'complete':'';
   }
-  $('map-category').onchange=()=>{mapIntel();drawMap(large);};
+  $('map-category').onchange=()=>{mapCategory=$('map-category').value;mapIntel();drawMap(large);};
   function drawMap(c){
     const size=c.canvas.width,scale=size/g.world.width,offset=(size-g.world.height*scale)/2;
     c.fillStyle='#112c23';c.fillRect(0,0,size,size);c.save();c.translate(0,offset);
