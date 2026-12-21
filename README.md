@@ -21,6 +21,8 @@ No ROM, emulator, account, installation, or runtime download is needed. The offl
 
 You can disconnect from the internet before opening the extracted game. Artwork, music, sound effects, missions, and code are all included. There is no local server to install or run.
 
+In the v1.0.1 offline download, reopening the tactical map resets **Display** to the current mission. Select **Fuel** again to see fuel supplies. The Sites demo and `main` remember your selection during the operation. `main` also adds **Practice a civilian landing** to the briefing.
+
 ## Controls
 
 The game starts in **Standard / With Momentum**: finite supplies, documented enemy weapon values, and classic turn-and-thrust controls. **From Cockpit** responds more quickly to the throttle. For an easier first flight, choose **Relaxed / From Above**: WASD or arrow keys move in compass directions, and the copilot aims toward nearby targets when firing with J. In From Above mode, moving the mouse lets you aim manually with left click.
