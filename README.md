@@ -2,11 +2,11 @@
 
 A standalone recreation by **agammann**, with a custom JavaScript engine, original DOS artwork and Mega Drive music. Play **35 objectives across all five campaigns in the supplied DOS CD edition**, including Supergun: intelligence captures, missile interceptions, rescues, the embassy bus escort, the nuclear bomber, and the capture of General Carranza.
 
-**[Play now on Sites](https://desert-strike.alx21.chatgpt.site/)** · **[GitHub Pages](https://agammann.github.io/desert-strike/)** · **[Download the offline game](https://github.com/agammann/desert-strike/releases/download/v1.0.1/desert-strike_1.0.1_offline.zip)** · **[Get the source](https://github.com/agammann/desert-strike/releases/download/v1.0.1/desert-strike_1.0.1_source.zip)**
+**[Play now on Sites](https://desert-strike.alx21.chatgpt.site/)** · **[GitHub Pages](https://agammann.github.io/desert-strike/)** · **[Offline file (HTML)](https://agammann.github.io/desert-strike/Desert-Strike.html)** · **[Current source (ZIP)](https://github.com/agammann/desert-strike/archive/refs/heads/main.zip)**
 
 On the first mission, press **M** to find the two radar sites. Watch what changes when both are down. The defenses they control have a shorter range. [Open the Air Superiority mission guide](docs/CAMPAIGNS.md#air-superiority--5-missions).
 
-No ROM, emulator, account, installation, or runtime download is needed. The offline release is one self-contained HTML game that opens in a modern browser.
+The offline game comes in one HTML file. You can play without a ROM, emulator, account, installer or patch.
 
 **v1.0.1:** the flight briefing now shows your first objective and the controls for your selected flight mode. **Fidelity status:** this is a playable five-campaign recreation, with objective positions, armor values, supply locations and building artwork taken from the supplied DOS data. It is **not a verified one-to-one port**: movement, enemy scripts, scoring and some map details still differ or remain unmeasured. See the [DOS comparison](docs/DOS-COMPARISON.md) and [fidelity ledger](docs/FIDELITY.md).
 
@@ -14,14 +14,15 @@ No ROM, emulator, account, installation, or runtime download is needed. The offl
 
 ## Play offline
 
-1. Download **desert-strike_1.0.1_offline.zip** above. Optionally compare its SHA-256 with **SHA256SUMS** on the [release page](https://github.com/agammann/desert-strike/releases/tag/v1.0.1).
-2. Extract the ZIP. On Windows, right-click it and choose **Extract All**.
-3. Open **Desert-Strike.html** in Chrome or Edge. The v1 acceptance runs use Chrome 155 and Edge 154 on Windows; other modern browsers are best effort. Windows users can also double-click **Play.cmd**.
-4. Choose a campaign, copilot and control mode, then select **Launch operation**.
+1. On a computer, right-click [Desert-Strike.html](https://agammann.github.io/desert-strike/Desert-Strike.html) and choose **Save link as…**.
+2. Keep the `.html` extension. Open the saved file in Chrome or Edge, even when offline.
+3. Choose a campaign, copilot and control mode, then select **Launch operation**.
 
-You can disconnect from the internet before opening the extracted game. Artwork, music, sound effects, missions, and code are all included. There is no local server to install or run.
+The file includes the artwork, music, sound effects and missions. It runs without a local server.
 
-In the v1.0.1 offline download, reopening the tactical map resets **Display** to the current mission. Select **Fuel** again to see fuel supplies. The Sites demo and `main` remember your selection during the operation. `main` also adds **Practice a civilian landing** to the briefing.
+If you select **Fuel** on the tactical map, the map remembers that choice during the operation while the category is available.
+
+**Already using the [v1.0.1 ZIP](https://github.com/agammann/desert-strike/releases/tag/v1.0.1)?** [Export your progress](#keep-progress-and-update) before switching files. The standalone HTML already includes the map fix, so you can skip the patch.
 
 ## Controls
 
@@ -77,12 +78,12 @@ Read **[the campaign guide](docs/CAMPAIGNS.md)** for every objective, rescue thr
 The game remembers the **next operation and score after a completed campaign**, the best score, and Jake's unlock. It does not save an unfinished mission. Saving is local to this browser and address; private browsing, cleared data, browser restrictions or moving an offline HTML file can remove or separate that storage.
 
 - At the briefing or result screen, choose **Export progress** and keep `Desert-Strike-progress.json`.
-- To move to another browser or a new release, extract its whole offline ZIP into a new folder, open its HTML, then choose **Import progress** and select that backup.
+- To move your progress, open the [new HTML file](#play-offline) in the browser you want to use. At the briefing, choose **Import progress** and select your backup.
 - A restored checkpoint shows **Continue operation**; selecting another operation and **Launch operation** starts it from the beginning.
 - Invalid or oversized backups keep your current progress. If browser storage cannot be read or written, the status explains that this session needs an exported backup before closing. Corrupt stored bytes are left untouched until you explicitly import a valid backup or clear the game's browser data.
 - Keep the previous release and backup until the new one works. A v1 backup can be restored in another v1 release; v0.6.1 cannot import it. Existing v0.6.1 browser checkpoint/unlock keys are read when no v1 record exists.
 
-There is no account, cloud save or data upload. To start fresh, clear this game's site data in browser settings, or choose any campaign without **Continue operation**. Browser site data is separate from the ZIP: keep your exported backup outside its folder.
+There is no account, cloud save or data upload. To start fresh, clear this game's site data in browser settings, or choose any campaign without **Continue operation**. Keep your exported backup separate from the game file.
 
 ## Support and development
 
