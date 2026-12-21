@@ -4,6 +4,8 @@ A standalone recreation by **agammann**, with a custom JavaScript engine, origin
 
 **[Play now on Sites](https://desert-strike.alx21.chatgpt.site/)** · **[GitHub Pages](https://agammann.github.io/desert-strike/)** · **[Download the offline game](https://github.com/agammann/desert-strike/releases/download/v1.0.1/desert-strike_1.0.1_offline.zip)** · **[Get the source](https://github.com/agammann/desert-strike/releases/download/v1.0.1/desert-strike_1.0.1_source.zip)**
 
+On the first mission, press **M** to find the two radar sites. Watch what changes when both are down. The defenses they control have a shorter range. [Open the Air Superiority mission guide](docs/CAMPAIGNS.md#air-superiority--5-missions).
+
 No ROM, emulator, account, installation, or runtime download is needed. The offline release is one self-contained HTML game that opens in a modern browser.
 
 **v1.0.1:** the flight briefing now shows your first objective and the controls for your selected flight mode. **Fidelity status:** this is a playable five-campaign recreation, with objective positions, armor values, supply locations and building artwork taken from the supplied DOS data. It is **not a verified one-to-one port**: movement, enemy scripts, scoring and some map details still differ or remain unmeasured. See the [DOS comparison](docs/DOS-COMPARISON.md) and [fidelity ledger](docs/FIDELITY.md).
