@@ -8,7 +8,7 @@ On the first mission, press **M** to find the two radar sites. Watch what change
 
 The offline game comes in one HTML file. You can play without a ROM, emulator, account, installer or patch.
 
-**v1.0.1:** the flight briefing now shows your first objective and the controls for your selected flight mode. **Fidelity status:** this is a playable five-campaign recreation, with objective positions, armor values, supply locations and building artwork taken from the supplied DOS data. It is **not a verified one-to-one port**: movement, enemy scripts, scoring and some map details still differ or remain unmeasured. See the [DOS comparison](docs/DOS-COMPARISON.md) and [fidelity ledger](docs/FIDELITY.md).
+**[Download the full offline ZIP](https://github.com/agammann/desert-strike/releases/latest)** to play without a connection. The map remembers the selected category when you reopen it during an operation. **Fidelity status:** this is a playable five-campaign recreation, with objective positions, armor values, supply locations and building artwork taken from the supplied DOS data. It is **not a verified one-to-one port**: movement, enemy scripts, scoring and some map details still differ or remain unmeasured. See the [DOS comparison](docs/DOS-COMPARISON.md) and [fidelity ledger](docs/FIDELITY.md).
 
 ![Desert Strike recreation: pixel-art helicopter approaching radar defenses, a landing zone, tactical map and aircraft instruments](docs/gameplay.png)
 
@@ -22,7 +22,7 @@ The file includes the artwork, music, sound effects and missions. It runs withou
 
 If you select **Fuel** on the tactical map, the map remembers that choice during the operation while the category is available.
 
-**Already using the [v1.0.1 ZIP](https://github.com/agammann/desert-strike/releases/tag/v1.0.1)?** [Export your progress](#keep-progress-and-update) before switching files. The standalone HTML already includes the map fix, so you can skip the patch.
+**Already using the [v1.0.1 ZIP](https://github.com/agammann/desert-strike/releases/tag/v1.0.1)?** [Export your progress](#keep-progress-and-update) before switching files. Both the standalone HTML and the latest offline ZIP include the map fix.
 
 ## Controls
 
