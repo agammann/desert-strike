@@ -21,8 +21,7 @@
           <button id="practice">Practice a civilian landing</button>
           <dialog id="lesson" aria-labelledby="lesson-title">
             <h2 id="lesson-title">Island mail run</h2>
-            <p>From Above · Move the dot with WASD, arrow keys or the buttons.
-              Stop inside the ring for one second to land.</p>
+            <p>Guide the gold dot to the white landing ring. Use W / Up for north, D / Right for east, S / Down for south and A / Left for west, or tap the buttons. Release the controls inside the ring for one second to deliver the mail.</p>
             <svg viewBox="0 0 180 100" width="280" style="max-width:100%;background:#163941" aria-hidden="true">
               <circle cx="140" cy="30" r="26" fill="#59774b"/>
               <circle id="landing-ring" cx="140" cy="30" r="13" fill="none" stroke="white"/>
@@ -55,10 +54,13 @@
                 y = Math.max(10, Math.min(90, y + dy));
                 dot.setAttribute('cx', x);
                 dot.setAttribute('cy', y);
-                guidance.textContent = [x < 140 ? 'East' : x > 140 ? 'West' : '',
-                  y > 30 ? 'North' : y < 30 ? 'South' : ''].join(' ');
+                const directions = [
+                  x < 140 ? 'right (East)' : x > 140 ? 'left (West)' : '',
+                  y > 30 ? 'up (North)' : y < 30 ? 'down (South)' : ''
+                ].filter(Boolean);
+                guidance.textContent = 'Move ' + directions.join(' and ') + ' toward the white ring.';
                 if (Math.hypot(x - ring.cx.baseVal.value, y - ring.cy.baseVal.value) <= ring.r.baseVal.value) {
-                  guidance.textContent = 'Hold still…';
+                  guidance.textContent = 'Inside the ring. Release the controls and hold still for one second.';
                   progress.style.visibility = 'visible';
                   const started = performance.now();
                   function updateProgress() {
