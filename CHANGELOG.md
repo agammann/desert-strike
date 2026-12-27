@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Clarify the landing directions in the civilian tutorial.
+
 ## 1.0.2
 
 The tactical map keeps your filter when you reopen it during the same operation, as long as that category is available. The full offline ZIP includes this fix. Export your progress before changing files and import it from the flight briefing.
